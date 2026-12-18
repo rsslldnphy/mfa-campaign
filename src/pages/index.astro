@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VendorCard from '../components/VendorCard.astro';
-import { site, path as to } from '../../site.config.mjs';
+import { site } from '../../site.config.mjs';
 import { getVendors, getSignatories, getFounderStory, formatDate } from '../lib/data';
 
 const { shame, fame, moved } = getVendors();
@@ -11,9 +11,6 @@ const story = getFounderStory();
 const shamePriced = shame.filter((v) => v.price_multiple != null);
 const shameUnpriced = shame.filter((v) => v.price_multiple == null);
 
-// The founder's story only names the vendor if its wall-of-shame entry is verified.
-const storyVendorVerified = shame.some((v) => v.name === story.vendor);
-const usd = (n: number) => `$${n.toLocaleString('en-GB')}`;
 const newVendorIssue = `${site.repoUrl}/issues/new`;
 ---
 
@@ -29,11 +26,13 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
       </div>
       <div class="hero__copy">
         <p class="hero__strap">{site.strapline}</p>
+        <p class="hero__strap-detail">{site.straplineDetail}</p>
         <p class="hero__lede">
           Almost every SaaS product lets you switch on multi-factor authentication for yourself.
-          Plenty of them charge extra before an admin can <strong>require</strong> it for the whole
-          team. We have one demand:
+          Many of them charge twice the price or more if you want to be able to
+          <strong>enforce</strong> it for the whole team.
         </p>
+        <p class="hero__lede hero__lede--demand">We have one demand:</p>
         <blockquote class="demand">
           <p>{site.demand}</p>
         </blockquote>
@@ -51,40 +50,35 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
       <h2>Why I started this</h2>
       <div class="story">
         <p>
-          I'm responsible for security at a company of {story.company_size} people. Our password
-          manager{storyVendorVerified ? `, ${story.vendor},` : ''} is on a team plan with {story.users} users,
-          and it won't let me require two-factor authentication for the team unless we move to the
-          business plan. That costs roughly {story.price_multiple} times as much: about {usd(story.annual_difference_usd)}
-          a year more. This is the vault that holds every other password the company has.
+          I'm the head of engineering at a company of about 50 people. We are far, far too small to
+          have a security team, so I am responsible for security (it's about 1/10th of my job,
+          among many other spinning plates).
         </p>
         <p>
-          Anyone on the team can turn two-factor on. I just can't make sure everyone has. So I
-          started keeping a list.
+          Like many people, I've been scrambling around the past few months trying to make sure
+          we're in the best possible shape we can be. An important part of that is making sure
+          everyone in the company uses MFA.
         </p>
-        <p class="story__byline">
-          <span class="placeholder">{story.author_name}</span>, <span class="placeholder">{story.author_role}</span>,
-          <span class="placeholder">{story.employer}</span>
+        <p>
+          However, again and again I've found that the SaaS products we use gate the ability to
+          <em>enforce</em> MFA behind a higher tier plan, often even behind enterprise “call us”
+          pricing. For example, 1Password: we're a long-time user on a Team plan. Enforcing MFA
+          only becomes available on the Business plan, at 2x the cost.
         </p>
-        {
-          !story.figures_confirmed && (
-            <p class="story__note">
-              These figures are estimates worked out from list prices, and we're on an older plan
-              that's no longer sold. Any entry on the wall of shame compares the vendor's current
-              public plans instead.
-            </p>
-          )
-        }
-        {
-          story.figures_confirmed && (
-            <p class="story__note">
-              We're on an older plan that's no longer sold. Any entry on the wall of shame compares
-              the vendor's current public plans instead.
-            </p>
-          )
-        }
-        <p class="story__disclosure">
-          <strong>Disclosure:</strong> I'm a paying customer of vendors on the wall of shame.
+        <p>
+          We love 1Password, and given how important it is, maybe we'd be happy to pay this cost –
+          if it wasn't just one of many, many other products doing the same thing.
         </p>
+        <p>
+          It's just not feasible for us to pay double or triple or more for all the software we
+          use – for just this one feature! We've already increased our security spend by more than
+          the cost of our entire production infrastructure.
+        </p>
+        <p>
+          Small companies need security too. As we all grapple with the rapid changes AI is
+          bringing, pricing us out of the basics has become unjustifiable.
+        </p>
+        <p class="story__byline">{story.author_name}, {story.author_role}, {story.employer}</p>
       </div>
     </div>
   </section>
@@ -97,7 +91,7 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
         <li>
           <h3>Phishing got cheaper</h3>
           <p>
-            AI writes fluent, personalised lures in seconds. The UK's National Cyber Security Centre
+            AI writes fluent, personalised phishing emails in seconds. The UK's National Cyber Security Centre
             <a href="https://www.ncsc.gov.uk/report/impact-of-ai-on-cyber-threat">says it can already produce convincing ones</a>,
             without the spelling and grammar mistakes that used to give phishing away. Attacking a
             20-person company has never taken less effort.
@@ -128,10 +122,10 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
 
   <section id="shame" class="band band--paper">
     <div class="wrap">
-      <p class="kicker">Insecure by default, secure by invoice.</p>
+      <p class="kicker">Security shouldn't end in tiers.</p>
       <h2>Wall of shame</h2>
       <p class="section-intro">
-        These vendors only let an admin <strong>require</strong> MFA for everyone on a pricier
+        These vendors only let an admin <strong>enforce</strong> MFA for everyone on a pricier
         plan or a paid add-on, even where any user can switch it on for themselves. Sorted by
         price multiple: what the plan with enforcement costs, compared with the vendor's cheapest
         team plan. Every entry links to the vendor's own documentation.
@@ -165,7 +159,7 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
       <p class="kicker">It can be done. These vendors did it.</p>
       <h2>Wall of fame</h2>
       <p class="section-intro">
-        Admins can require MFA for everyone on every multi-seat plan, including the cheapest one.
+        Admins can enforce MFA for everyone on every multi-seat plan, including the cheapest one.
         Thank you.
       </p>
       {
@@ -232,13 +226,13 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
   <section id="vendors" class="band band--ink">
     <div class="wrap narrow">
       <h2>For vendors: how to get off the list</h2>
-      <p class="section-intro">It's free, and it's three steps.</p>
+      <p class="section-intro">It's three steps.</p>
       <ol class="steps">
         <li>
-          <h3>Ship the toggle on every plan</h3>
+          <h3>Let every plan enforce MFA</h3>
           <p>
-            Let admins require MFA for everyone in the organisation, on every plan with more than
-            one seat. You've already built it. Move the plan check.
+            Let admins enforce MFA for everyone in the organisation, on every plan with more than
+            one seat.
           </p>
         </li>
         <li>
@@ -253,7 +247,7 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
           <h3>We verify and move you</h3>
           <p>
             We check your docs, then move you to <a href="#moved">They moved</a>, with thanks and a
-            link. No fee, no call, no <a href={to('/pricing/')}>procurement cycle</a>.
+            link.
           </p>
         </li>
       </ol>

@@ -37,6 +37,7 @@ don't count.
 ## Checklist
 
 - [ ] The source is the vendor's own documentation or pricing page.
+- [ ] For a wall-of-shame entry: users can sign in with a password (the product isn't social-login-only), and I've said so in `notes`.
 - [ ] The claim is about an admin **requiring** MFA for the whole organisation, not about whether individual users can turn MFA on.
 - [ ] Prices are current public list prices, and the entry says whether they are billed monthly or annually.
 - [ ] `price_multiple` is calculated as described in CONTRIBUTING.md, or is `null` where the vendor doesn't publish the price.

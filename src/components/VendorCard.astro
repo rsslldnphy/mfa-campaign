@@ -44,7 +44,7 @@ const isShame = v.status === 'shame';
           </dd>
         </div>
         <div>
-          <dt>To require MFA for everyone</dt>
+          <dt>To enforce MFA for everyone</dt>
           <dd>
             <strong>{v.plan_required_to_enforce_mfa}</strong>
             {v.plan_required_to_enforce_mfa_price && <span>{v.plan_required_to_enforce_mfa_price}</span>}
@@ -56,7 +56,7 @@ const isShame = v.status === 'shame';
         <dl class="vendor__plans">
           {v.plan_required_to_enforce_mfa && (
             <div>
-              <dt>Requiring MFA is available on</dt>
+              <dt>Enforcing MFA is available on</dt>
               <dd>
                 <strong>{v.plan_required_to_enforce_mfa}</strong>
                 {v.plan_required_to_enforce_mfa_price && <span>{v.plan_required_to_enforce_mfa_price}</span>}

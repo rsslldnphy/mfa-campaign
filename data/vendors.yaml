@@ -33,7 +33,10 @@
     for everyone is documented as a 1Password Business feature, and the pricing
     table lists custom policies as not included in Teams Starter Pack. The
     multiple is for a team of 10: $89.90 a month on Business against $24.95 on
-    Teams Starter Pack.
+    Teams Starter Pack. Everyone signs in with an account password; signing in
+    through an identity provider instead also needs Business.
+  # Password sign-in: https://support.1password.com/sign-in-troubleshooting/
+  # SSO on Business: https://support.1password.com/sso/
   # Not for the site: 1Password also published "Explaining the backlash to the
   # SSO tax" (27 June 2024):
   # https://1password.com/blog/explaining-the-backlash-to-the-sso-tax
@@ -58,7 +61,10 @@
     Individuals can enable 2FA on any plan. ClickUp's help centre says
     requiring 2FA for everyone in a Workspace "is available on our Business
     Plan and above". The free plan also has unlimited members and no way to
-    require it.
+    require it. Google single sign-on is also listed from Business upwards.
+    Password sign-in is inferred from 2FA being offered to individuals; we
+    couldn't read ClickUp's help centre page on it when we checked.
+  # Google SSO from Business: https://clickup.com/pricing
   verified: true
 
 - name: Docker
@@ -76,7 +82,9 @@
     Docker's docs say organisation and company settings "do not include 2FA",
     and point admins to single sign-on to control how members sign in. SSO
     needs a Docker Business subscription or an AI Governance licence, so there
-    is no way to require MFA on Team.
+    is no way to require MFA on Team. Members can sign in with an email address
+    and password.
+  # Password sign-in: https://docs.docker.com/accounts/create-account/
   verified: true
 
 - name: ElevenLabs
@@ -95,7 +103,10 @@
     two-factor authentication". The pricing page says every plan except
     Enterprise, including Free, comes with 11 full seats; ElevenLabs' own docs
     give lower seat counts for the cheaper plans. Prices are per workspace, not
-    per seat.
+    per seat. Members can sign in with an email address and password;
+    restricting sign-in methods is documented under Enterprise SSO.
+  # Password sign-in: https://elevenlabs.io/docs/help-center/account/general/can-i-change-my-account-from-google-sign-in-to-email-and-password
+  # Allowed identity providers: https://elevenlabs.io/docs/overview/administration/workspaces/sso
   verified: true
 
 - name: Figma
@@ -103,17 +114,22 @@
   status: shame
   cheapest_team_plan: Professional
   cheapest_team_plan_price: "$16 per full seat per month, billed annually"
-  plan_required_to_enforce_mfa: Enterprise plus the Governance+ add-on (guests only)
-  plan_required_to_enforce_mfa_price: "$90 per full seat per month, billed annually, plus an add-on with no published price"
-  price_multiple: null
-  source_url: https://help.figma.com/hc/en-us/articles/360040056294
+  plan_required_to_enforce_mfa: Organization, by making members sign in with Google or SAML SSO
+  plan_required_to_enforce_mfa_price: "$55 per full seat per month, billed annually"
+  price_multiple: 3.4
+  source_url: https://help.figma.com/hc/en-us/articles/360052497994-Set-login-and-authentication-method
   pricing_url: https://www.figma.com/pricing/
   date_checked: "2026-12-18"
   notes: >-
-    For members, Figma's help centre says "There isn't a way to enable 2FA or
-    make it mandatory across an entire organization." Admins can require 2FA
-    for guests, on Enterprise with the paid Governance+ add-on. Members who use
-    SSO get MFA from their identity provider instead.
+    Members can sign in with an email address and password, and Figma's help
+    centre says of its own 2FA: "There isn't a way to enable 2FA or make it
+    mandatory across an entire organization." The only route is to make members
+    sign in with Google or SAML SSO, so that MFA is enforced there; that
+    setting is on Organization and Enterprise, not Professional. Guests can
+    still use a password; requiring 2FA for guests needs Enterprise with the
+    paid Governance+ add-on.
+  # "No way to make it mandatory": https://help.figma.com/hc/en-us/articles/360040056294
+  # The multiple is $55 against $16 per full seat.
   # Guest requirement: https://help.figma.com/hc/en-us/articles/45182029887127
   # One sentence in https://help.figma.com/hc/en-us/articles/360039817634 says
   # Governance+ can "set up two-factor authentication for an entire team or
@@ -137,6 +153,10 @@
     users. Make's pricing table lists "Two-factor authentication enforcement"
     as Enterprise only, and the help centre says "This feature is available to
     Enterprise customers." Prices are per organisation by usage, not per user.
+    Users can sign in with an email address and password; single sign-on is
+    Enterprise only.
+  # Password sign-in: https://help.make.com/two-factor-authentication-enforcement
+  # SSO: https://help.make.com/single-sign-on
   verified: true
 
 - name: Base44
@@ -154,7 +174,11 @@
     The docs say "You need an Enterprise plan (Business or Enterprise) to
     require two-factor authentication." Every plan includes multi-user
     collaboration, so workspaces on cheaper plans have members and no way to
-    require 2FA for them. Prices are per workspace, not per seat.
+    require 2FA for them. Prices are per workspace, not per seat. Members can
+    sign in with an email address and password; requiring SSO needs the same
+    plans.
+  # Password sign-in: https://docs.base44.com/documentation/account-and-billing/signing-in-and-resetting-your-password
+  # SSO: https://docs.base44.com/Enterprise/SSO-for-enterprise-workspace
   verified: true
 
 - name: Wrike
@@ -171,8 +195,10 @@
   notes: >-
     Wrike's help centre lists 2-step verification as available on Pinnacle and
     Apex and unavailable on Free, Team and Business. On those plans there's no
-    built-in 2-step verification to require; teams rely on their Google or SSO
-    provider instead.
+    built-in 2-step verification to require. Users can sign in with an email
+    address and password, and SAML SSO is also Pinnacle and Apex only.
+  # Password sign-in: https://help.wrike.com/hc/en-us/articles/18390435296023
+  # SAML SSO: https://help.wrike.com/hc/en-us/articles/209605769-SAML-SSO-Implementation-Guide
   verified: true
 
 # ---------------------------------------------------------------------------
@@ -293,23 +319,6 @@
     for multifactor authentication, at no extra cost on any Microsoft 365 plan.
     It's all or nothing: exceptions and finer control need Conditional Access
     on a paid tier.
-  verified: true
-
-- name: monday.com
-  url: https://monday.com
-  status: fame
-  cheapest_team_plan: Free
-  cheapest_team_plan_price: "$0, up to 2 seats"
-  plan_required_to_enforce_mfa: Any plan
-  plan_required_to_enforce_mfa_price: null
-  price_multiple: null
-  source_url: https://support.monday.com/hc/en-us/articles/360000787745-Two-Factor-Authentication
-  pricing_url: https://monday.com/pricing
-  date_checked: "2026-12-18"
-  notes: >-
-    "2FA is available on all plans, and admins are the only ones who can enable
-    it for the account." Admins choose whether to require it for members,
-    guests or both.
   verified: true
 
 - name: npm
