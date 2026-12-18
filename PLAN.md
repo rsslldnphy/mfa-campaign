@@ -1,12 +1,12 @@
 # MF-Pay: campaign plan
 
-> **MFA, not MF-Pay.** Small businesses need security too. You shouldn't need an enterprise budget to require MFA.
+> **MFA, not MF-Pay.** Small businesses need security too. You shouldn't need an enterprise budget to enforce MFA.
 
 Site: [mfpay.org](https://mfpay.org). Sister campaign in spirit to [sso.tax](https://sso.tax), with a narrower and more basic ask.
 
 ## 1. The demand
 
-> **If your product has more than one seat, admins can require MFA for everyone, on every plan.**
+> **If your product has more than one seat, let admins enforce MFA for everyone, on every plan.**
 
 ### What we are (and aren't) complaining about
 
@@ -73,6 +73,5 @@ These need a human.
 2. **Signing mechanism.** The site links to an external form (URL held in config, currently a placeholder). Signatures are verified by work email and added to `data/signatories.yaml` manually. Which form tool, who verifies, and how quickly?
 3. **Corrections process.** Who handles vendor corrections, how fast do we commit to responding, and what's the standard for changing an entry? Proposed: vendor's own docs or a dated written statement from the vendor; response within two working days; every change in the public changelog.
 4. **mfa.tax.** Currently registered and parked, not listed for sale. Keep trying for it as a redirect, or let it go?
-5. **The founder's-story figures.** 47 users, roughly 2.25 times the price, about $2,800 a year more. These are estimates from list prices ($3.99 per user per month on the older Teams plan, $8.99 on Business) and must be confirmed against a real invoice before launch. They live in `content/founder-story.yaml`, each marked `TODO: CONFIRM AGAINST INVOICE`.
-6. **Author and employer.** The founder's story currently has placeholders for both. Decide whether to name them (ties in with decision 1).
-7. **Where's the line on free plans?** If a vendor's free tier has multiple seats but enforcement starts on the cheapest paid plan, is that fame, shame or neither? Current rule: neither. They aren't listed until a human decides.
+5. **The founder's story.** Decided: it's signed by Russell Dunphy, Head of Engineering, Koru Kids, and names 1Password (Team plan, with enforcement on Business at 2x the cost). That's the author's own legacy plan; the wall-of-shame entry compares current public plans.
+6. **Where's the line on free plans?** If a vendor's free tier has multiple seats but enforcement starts on the cheapest paid plan, is that fame, shame or neither? Current rule: neither. They aren't listed until a human decides.

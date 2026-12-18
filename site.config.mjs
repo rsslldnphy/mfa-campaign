@@ -22,14 +22,14 @@ export const site = {
   url: `${origin}${base}`,
   tagline: 'MFA, not MF-Pay',
   // The strapline is two sentences. The first is the headline; the second
-  // carries the precise complaint (requiring MFA, not MFA itself), so show
+  // carries the precise complaint (enforcing MFA, not MFA itself), so show
   // them together wherever there's room.
   strapline: 'Small businesses need security too.',
-  straplineDetail: "You shouldn't need an enterprise budget to require MFA.",
+  straplineDetail: "You shouldn't need an enterprise budget to enforce MFA.",
   demand:
-    'If your product has more than one seat, admins can require MFA for everyone, on every plan.',
+    'If your product has more than one seat, let admins enforce MFA for everyone, on every plan.',
   description:
-    "Plenty of SaaS vendors let anyone switch MFA on, then charge extra before an admin can require it for the whole team. We're asking them to stop.",
+    "Plenty of SaaS vendors let anyone switch MFA on, then charge twice the price or more before an admin can enforce it for the whole team. We're asking them to stop.",
 
   // TODO: replace with the real signing form. Signatures are verified by work
   // email and added to data/signatories.yaml by hand. Do not build self-serve signing.

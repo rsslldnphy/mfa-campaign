@@ -1,18 +1,18 @@
 # MF-Pay
 
-**MFA, not MF-Pay.** Small businesses need security too. You shouldn't need an enterprise budget to require MFA.
+**MFA, not MF-Pay.** Small businesses need security too. You shouldn't need an enterprise budget to enforce MFA.
 
 This is the source for [mfpay.org](https://mfpay.org), a campaign site with one demand for SaaS vendors:
 
-> If your product has more than one seat, admins can require MFA for everyone, on every plan.
+> If your product has more than one seat, let admins enforce MFA for everyone, on every plan.
 
-Most vendors let any user switch MFA on for themselves. Many only let an admin **require** it for the whole organisation on an enterprise tier or a paid add-on. The complaint is about paywalling enforcement, not MFA itself. The site keeps three lists, each entry sourced to the vendor's own documentation:
+Most vendors let any user switch MFA on for themselves. Many only let an admin **enforce** it for the whole organisation on an enterprise tier or a paid add-on. The complaint is about paywalling enforcement, not MFA itself. The site keeps three lists, each entry sourced to the vendor's own documentation:
 
 - **Wall of shame**: enforcement is behind a pricier plan or add-on.
-- **Wall of fame**: admins can require MFA on every plan.
+- **Wall of fame**: admins can enforce MFA on every plan.
 - **They moved**: vendors who dropped the paywall.
 
-It's a sister campaign, in spirit, to [sso.tax](https://sso.tax). The campaign plan is in [PLAN.md](PLAN.md).
+See also [sso.tax](https://sso.tax): we're not affiliated with it, but we support its message. The campaign plan is in [PLAN.md](PLAN.md).
 
 ## Running it
 
@@ -41,7 +41,7 @@ The build validates the data files and fails on a malformed entry, so a successf
 | `site.config.mjs` | Campaign-wide values: name, **domain**, tagline, demand, sign-form URL, repo URL. The domain is set here and nowhere else. |
 | `data/vendors.yaml` | Every vendor entry. Only entries with `verified: true` are rendered. |
 | `data/signatories.yaml` | Signatories, added by hand after verification by work email. |
-| `content/founder-story.yaml` | Figures and placeholders for "Why I started this". Unverified until checked against an invoice. |
+| `content/founder-story.yaml` | Name, role and employer for the "Why I started this" byline. |
 | `src/pages/index.astro` | The home page. |
 | `src/pages/pricing.astro` | The parody pricing page. |
 | `src/pages/[cname].ts` | Writes the GitHub Pages `CNAME` file from the configured domain, once `customDomainLive` is on. |
@@ -67,7 +67,6 @@ Things still marked as placeholders:
 
 - `signFormUrl` in `site.config.mjs` (the Sign button).
 - `correctionsEmail` in `site.config.mjs` (confirm the mailbox exists).
-- Author, role and employer in `content/founder-story.yaml`, and every figure there marked `TODO: CONFIRM AGAINST INVOICE`.
 
 ## Contributing
 

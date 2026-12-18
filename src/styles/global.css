@@ -325,6 +325,11 @@ code {
   margin-bottom: 1.25rem;
 }
 
+.hero__lede--demand {
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
 .demand {
   background: var(--ink);
   color: var(--white);
@@ -475,18 +480,6 @@ code {
   padding: 0 0.2em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.85em;
-}
-
-.story__note,
-.story__disclosure {
-  font-size: 1rem;
-  color: var(--grey);
-}
-
-.story__disclosure {
-  color: var(--ink);
-  border-top: 3px solid var(--ink);
-  padding-top: 1rem;
 }
 
 /* ---------- Why this matters ---------- */

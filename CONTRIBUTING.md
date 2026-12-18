@@ -69,7 +69,7 @@ We'd rather be right than loud: confirmed errors get fixed promptly, and the fix
 
 ## Vendors: getting off the wall of shame
 
-Ship the toggle on every plan, update your docs, and tell us. We verify and move you to "They moved". It's free.
+Ship the toggle on every plan, update your docs, and tell us. We verify and move you to "They moved".
 
 ## Signatories
 

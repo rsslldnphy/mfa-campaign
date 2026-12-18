@@ -33,14 +33,6 @@ export interface FounderStory {
   author_name: string;
   author_role: string;
   employer: string;
-  company_size: string;
-  vendor: string;
-  users: number;
-  current_plan_price_per_user_month: number;
-  required_plan_price_per_user_month: number;
-  price_multiple: number;
-  annual_difference_usd: number;
-  figures_confirmed: boolean;
 }
 
 const root = process.cwd();
