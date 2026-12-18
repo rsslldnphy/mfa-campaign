@@ -144,7 +144,7 @@ code {
   font-size: 1.75rem;
   line-height: 1;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+  /* No uppercase transform: the name is always written "MF-Pay". */
   background: var(--yellow);
   color: var(--ink);
   padding: 0.15em 0.35em 0.1em;
@@ -251,7 +251,7 @@ code {
 .placard__board {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(3.4rem, 15vw, 7.5rem);
+  font-size: clamp(3.4rem, 15vw, 6.75rem);
   line-height: 0.95;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -462,10 +462,6 @@ code {
   font-weight: 800;
 }
 
-.story__byline::before {
-  content: '\2014\00a0';
-}
-
 .placeholder {
   background: var(--yellow);
   outline: 2px dashed var(--ink);
@@ -547,7 +543,6 @@ code {
   font-weight: 400;
   font-size: 2rem !important;
   line-height: 1.05 !important;
-  text-transform: uppercase;
   margin: 0 !important;
   overflow-wrap: anywhere;
 }
@@ -717,7 +712,6 @@ code {
   font-family: var(--display);
   font-size: 2.2rem;
   line-height: 1;
-  text-transform: uppercase;
   color: var(--yellow);
 }
 
@@ -741,8 +735,7 @@ code {
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   background: var(--white);
   border: 1px solid rgba(17, 17, 17, 0.25);
   border-radius: 999px;
@@ -772,7 +765,6 @@ code {
 @media (min-width: 58rem) {
   .plans {
     grid-template-columns: repeat(3, 1fr);
-    align-items: center;
   }
 }
 
@@ -799,6 +791,7 @@ code {
 
 @media (min-width: 58rem) {
   .plan--popular {
+    margin-block: -1rem;
     padding-block: 3.25rem 3rem;
   }
 }
@@ -843,6 +836,8 @@ code {
   align-items: baseline;
   gap: 0.25rem 0.6rem;
   margin-bottom: 1.5rem;
+  min-height: 4.6rem;
+  align-content: flex-start;
 }
 
 .plan__amount {
