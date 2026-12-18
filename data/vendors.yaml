@@ -62,8 +62,8 @@
     requiring 2FA for everyone in a Workspace "is available on our Business
     Plan and above". The free plan also has unlimited members and no way to
     require it. Google single sign-on is also listed from Business upwards.
-  # Password sign-in NOT re-read on ClickUp's help centre on 2026-12-18 (bot
-  # challenge). Inferred from 2FA being offered to individuals on every plan.
+    Password sign-in is inferred from 2FA being offered to individuals; we
+    couldn't read ClickUp's help centre page on it when we checked.
   # Google SSO from Business: https://clickup.com/pricing
   verified: true
 
@@ -114,19 +114,22 @@
   status: shame
   cheapest_team_plan: Professional
   cheapest_team_plan_price: "$16 per full seat per month, billed annually"
-  plan_required_to_enforce_mfa: Enterprise plus the Governance+ add-on (guests only)
-  plan_required_to_enforce_mfa_price: "$90 per full seat per month, billed annually, plus an add-on with no published price"
-  price_multiple: null
-  source_url: https://help.figma.com/hc/en-us/articles/360040056294
+  plan_required_to_enforce_mfa: Organization, by making members sign in with Google or SAML SSO
+  plan_required_to_enforce_mfa_price: "$55 per full seat per month, billed annually"
+  price_multiple: 3.4
+  source_url: https://help.figma.com/hc/en-us/articles/360052497994-Set-login-and-authentication-method
   pricing_url: https://www.figma.com/pricing/
   date_checked: "2026-12-18"
   notes: >-
-    For members, Figma's help centre says "There isn't a way to enable 2FA or
-    make it mandatory across an entire organization." Admins can require 2FA
-    for guests, on Enterprise with the paid Governance+ add-on. Members can
-    sign in with an email address and password. Admins can make members sign in
-    with Google or SAML SSO instead, but only on Organization and Enterprise.
-  # Login method setting: https://help.figma.com/hc/en-us/articles/360052497994-Set-login-and-authentication-method
+    Members can sign in with an email address and password, and Figma's help
+    centre says of its own 2FA: "There isn't a way to enable 2FA or make it
+    mandatory across an entire organization." The only route is to make members
+    sign in with Google or SAML SSO, so that MFA is enforced there; that
+    setting is on Organization and Enterprise, not Professional. Guests can
+    still use a password; requiring 2FA for guests needs Enterprise with the
+    paid Governance+ add-on.
+  # "No way to make it mandatory": https://help.figma.com/hc/en-us/articles/360040056294
+  # The multiple is $55 against $16 per full seat.
   # Guest requirement: https://help.figma.com/hc/en-us/articles/45182029887127
   # One sentence in https://help.figma.com/hc/en-us/articles/360039817634 says
   # Governance+ can "set up two-factor authentication for an entire team or
