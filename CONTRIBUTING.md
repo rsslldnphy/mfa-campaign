@@ -14,6 +14,8 @@ Not whether the product supports MFA. Nearly every vendor lets individual users 
 | `fame` | Admins can require MFA (or it's mandatory for everyone) on every plan with more than one seat, including the cheapest. |
 | `moved` | The vendor used to paywall enforcement and has dropped the paywall. |
 
+**Social-login-only products don't belong on the wall of shame.** If the only way into a product is through an external login such as Google or Microsoft, the team's MFA is enforced there and the demand is met. A vendor is `shame` only if users can choose to sign in with a password and there's no way, on the cheaper plan, for an admin to enforce MFA or to switch password sign-in off. Say what you found about sign-in in `notes`.
+
 If a vendor doesn't fit cleanly, open an issue instead of a pull request and we'll talk it through. Vendors whose free multi-seat plan lacks enforcement but whose cheapest paid plan has it are currently **not listed** on either wall.
 
 ## The evidence standard
