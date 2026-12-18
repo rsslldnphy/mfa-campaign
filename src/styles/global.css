@@ -957,9 +957,3 @@ summary.plan__cta:hover {
   background: var(--ink);
 }
 
-.pricing__fineprint {
-  margin-top: 3rem;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--grey);
-}
