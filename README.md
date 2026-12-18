@@ -55,11 +55,11 @@ Stack: [Astro](https://astro.build), static output, no client-side framework and
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. One-off setup:
 
 1. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
-2. Later, for the custom domain: point its DNS at GitHub Pages and set the custom domain in the same settings page.
+2. For the custom domain: point its DNS at GitHub Pages and set the custom domain in the same settings page.
 
-Until the custom domain is set up, the site is served from `https://rsslldnphy.github.io/mfa-campaign/`, and `site.config.mjs` builds it for that folder.
+The site is served from the custom domain, `https://mfpay.org/`. `customDomainLive` in `site.config.mjs` is `true`, so the site builds for the domain root.
 
-When the domain's DNS points at GitHub Pages, set `customDomainLive` to `true` in `site.config.mjs`. The site then builds for the domain root, writes the `CNAME` file, and every absolute URL uses the domain. To change the domain itself, edit `domain` in the same file.
+Setting it back to `false` builds the site for the `https://rsslldnphy.github.io/mfa-campaign/` folder instead and stops writing the `CNAME` file. To change the domain itself, edit `domain` in the same file.
 
 ## Before launch
 
