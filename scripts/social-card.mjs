@@ -26,8 +26,7 @@ body { width: 1200px; height: 630px; background: #ffd60a; font-family: Anton, Im
   box-shadow: 16px 16px 0 #111; padding: 22px 44px 10px; transform: rotate(-3deg);
   font-size: 158px; line-height: .98; text-transform: uppercase; }
 .board span { display: block; white-space: nowrap; }
-.board em { font-style: normal; color: #c81e0e; text-transform: none;
-  text-decoration: line-through; text-decoration-color: #111; text-decoration-thickness: 12px; }
+.board em { font-style: normal; color: #c81e0e; text-transform: none; }
 .stick { position: absolute; left: 520px; top: 366px; width: 44px; height: 260px; background: #b98a4e;
   border: 8px solid #111; }
 .strap { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: #111; color: #ffd60a;

@@ -273,9 +273,6 @@ code {
 .placard__board em {
   font-style: normal;
   color: var(--red);
-  text-decoration: line-through;
-  text-decoration-color: var(--ink);
-  text-decoration-thickness: 0.09em;
   /* The brand name keeps its capital P even in an all-caps headline. */
   text-transform: none;
 }
