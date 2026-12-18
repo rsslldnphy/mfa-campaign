@@ -295,23 +295,6 @@
     on a paid tier.
   verified: true
 
-- name: monday.com
-  url: https://monday.com
-  status: fame
-  cheapest_team_plan: Free
-  cheapest_team_plan_price: "$0, up to 2 seats"
-  plan_required_to_enforce_mfa: Any plan
-  plan_required_to_enforce_mfa_price: null
-  price_multiple: null
-  source_url: https://support.monday.com/hc/en-us/articles/360000787745-Two-Factor-Authentication
-  pricing_url: https://monday.com/pricing
-  date_checked: "2026-12-18"
-  notes: >-
-    "2FA is available on all plans, and admins are the only ones who can enable
-    it for the account." Admins choose whether to require it for members,
-    guests or both.
-  verified: true
-
 - name: npm
   url: https://www.npmjs.com
   status: fame
