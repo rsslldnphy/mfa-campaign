@@ -1,0 +1,45 @@
+# "Why I started this": the figures and names behind the founder's story.
+#
+# NOTHING IN THIS FILE IS VERIFIED. The figures are estimates worked out from
+# list prices, not from a bill. Confirm every value marked TODO against a real
+# invoice, then set figures_confirmed to true.
+#
+# This story is about a LEGACY plan. Keep it separate from the vendor's
+# wall-of-shame entry in data/vendors.yaml, which compares current public plans.
+
+# TODO: PLACEHOLDER. Do not publish a real name until the "whose name is on it"
+# decision in PLAN.md is made.
+author_name: "[AUTHOR NAME: TODO]"
+author_role: "[ROLE: TODO]"
+# TODO: PLACEHOLDER.
+employer: "[EMPLOYER: TODO]"
+
+company_size: "about 50"
+
+# The vendor is only named on the site if data/vendors.yaml has a wall-of-shame
+# entry with exactly this name and verified: true. Otherwise the story says
+# "our password manager".
+vendor: "1Password"
+
+# TODO: CONFIRM AGAINST INVOICE
+users: 47
+
+# TODO: CONFIRM AGAINST INVOICE
+# List price of the older Teams plan, US dollars per user per month.
+current_plan_price_per_user_month: 3.99
+
+# TODO: CONFIRM AGAINST INVOICE
+# List price of the Business plan, US dollars per user per month.
+required_plan_price_per_user_month: 8.99
+
+# TODO: CONFIRM AGAINST INVOICE
+# 8.99 / 3.99 = 2.25
+price_multiple: 2.25
+
+# TODO: CONFIRM AGAINST INVOICE
+# 47 users x (8.99 - 3.99) x 12 months = 2,820. Shown as "about $2,800".
+annual_difference_usd: 2800
+
+# Flip to true only once every TODO above has been checked against an invoice.
+# While false, the site shows a note that the figures are list-price estimates.
+figures_confirmed: false
