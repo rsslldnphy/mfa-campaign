@@ -1,1 +1,665 @@
-[]
+# MF-Pay vendor list.
+#
+# One entry per vendor. Only entries with `verified: true` are shown on the
+# site. See CONTRIBUTING.md for the evidence standard and how each field works.
+#
+#   status: shame | fame | moved
+#   price_multiple: plan needed to enforce MFA ÷ cheapest paid team plan,
+#                   or null where the vendor doesn't publish the price.
+#   source_url:     the vendor's OWN documentation or pricing page.
+#   date_checked:   the day the source was last read, YYYY-MM-DD.
+#   verified:       true only once a maintainer has read the source.
+#
+# Entries are grouped: verified shame, verified fame, verified moved, then
+# unverified leads (never rendered) with a note on what's missing.
+
+# ---------------------------------------------------------------------------
+# Wall of shame (verified)
+# ---------------------------------------------------------------------------
+
+- name: 1Password
+  url: https://1password.com
+  status: shame
+  cheapest_team_plan: Teams Starter Pack
+  cheapest_team_plan_price: "$24.95 per month for up to 10 users, billed yearly"
+  plan_required_to_enforce_mfa: Business
+  plan_required_to_enforce_mfa_price: "$8.99 per user per month, billed yearly"
+  price_multiple: 3.6
+  source_url: https://support.1password.com/manage-two-factor-authentication/
+  pricing_url: https://1password.com/pricing/business
+  date_checked: "2026-12-18"
+  notes: >-
+    Anyone can turn on two-factor authentication on either plan. Enforcing it
+    for everyone is documented as a 1Password Business feature, and the pricing
+    table lists custom policies as not included in Teams Starter Pack. The
+    multiple is for a team of 10: $89.90 a month on Business against $24.95 on
+    Teams Starter Pack.
+  # Not for the site: 1Password also published "Explaining the backlash to the
+  # SSO tax" (27 June 2024):
+  # https://1password.com/blog/explaining-the-backlash-to-the-sso-tax
+  # Recorded here for reference. Keep the listing itself neutral.
+  # The enforcement claim rests on the article's scope ("Manage two-factor
+  # authentication in 1Password Business") plus the pricing table; there is no
+  # single sentence saying "not available on Teams Starter Pack".
+  verified: true
+
+- name: ClickUp
+  url: https://clickup.com
+  status: shame
+  cheapest_team_plan: Core
+  cheapest_team_plan_price: "$9 per user per month, billed yearly"
+  plan_required_to_enforce_mfa: Business
+  plan_required_to_enforce_mfa_price: "$17 per user per month, billed yearly"
+  price_multiple: 1.9
+  source_url: https://help.clickup.com/hc/en-us/articles/6327741965591-Activate-and-manage-two-factor-authentication
+  pricing_url: https://clickup.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    Individuals can enable 2FA on any plan. ClickUp's help centre says
+    requiring 2FA for everyone in a Workspace "is available on our Business
+    Plan and above". The free plan also has unlimited members and no way to
+    require it.
+  verified: true
+
+- name: Docker
+  url: https://www.docker.com
+  status: shame
+  cheapest_team_plan: Team
+  cheapest_team_plan_price: "From $15 per user per month"
+  plan_required_to_enforce_mfa: Business (single sign-on only)
+  plan_required_to_enforce_mfa_price: "Not published. Contact sales."
+  price_multiple: null
+  source_url: https://docs.docker.com/security/authentication/2fa/
+  pricing_url: https://www.docker.com/pricing/
+  date_checked: "2026-12-18"
+  notes: >-
+    Docker's docs say organisation and company settings "do not include 2FA",
+    and point admins to single sign-on to control how members sign in. SSO
+    needs a Docker Business subscription or an AI Governance licence, so there
+    is no way to require MFA on Team.
+  verified: true
+
+- name: ElevenLabs
+  url: https://elevenlabs.io
+  status: shame
+  cheapest_team_plan: Starter
+  cheapest_team_plan_price: "$6 per month per workspace, billed monthly"
+  plan_required_to_enforce_mfa: Enterprise
+  plan_required_to_enforce_mfa_price: "Not published. Contact sales."
+  price_multiple: null
+  source_url: https://elevenlabs.io/docs/overview/administration/workspaces/overview
+  pricing_url: https://elevenlabs.io/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    The docs say "Enterprise workspace admins can require every member to use
+    two-factor authentication". The pricing page says every plan except
+    Enterprise, including Free, comes with 11 full seats; ElevenLabs' own docs
+    give lower seat counts for the cheaper plans. Prices are per workspace, not
+    per seat.
+  verified: true
+
+- name: Figma
+  url: https://www.figma.com
+  status: shame
+  cheapest_team_plan: Professional
+  cheapest_team_plan_price: "$16 per full seat per month, billed annually"
+  plan_required_to_enforce_mfa: Enterprise plus the Governance+ add-on (guests only)
+  plan_required_to_enforce_mfa_price: "$90 per full seat per month, billed annually, plus an add-on with no published price"
+  price_multiple: null
+  source_url: https://help.figma.com/hc/en-us/articles/360040056294
+  pricing_url: https://www.figma.com/pricing/
+  date_checked: "2026-12-18"
+  notes: >-
+    For members, Figma's help centre says "There isn't a way to enable 2FA or
+    make it mandatory across an entire organization." Admins can require 2FA
+    for guests, on Enterprise with the paid Governance+ add-on. Members who use
+    SSO get MFA from their identity provider instead.
+  # Guest requirement: https://help.figma.com/hc/en-us/articles/45182029887127
+  # One sentence in https://help.figma.com/hc/en-us/articles/360039817634 says
+  # Governance+ can "set up two-factor authentication for an entire team or
+  # organization", but the Governance+ feature table lists only the guest
+  # requirement. Worth asking Figma in the right-of-reply email.
+  verified: true
+
+- name: Make
+  url: https://www.make.com
+  status: shame
+  cheapest_team_plan: Core
+  cheapest_team_plan_price: "From $12 per month per organisation, billed annually"
+  plan_required_to_enforce_mfa: Enterprise
+  plan_required_to_enforce_mfa_price: "Not published. Talk to sales."
+  price_multiple: null
+  source_url: https://help.make.com/two-factor-authentication-enforcement
+  pricing_url: https://www.make.com/en/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    Every plan, including Free, has two-factor authentication and unlimited
+    users. Make's pricing table lists "Two-factor authentication enforcement"
+    as Enterprise only, and the help centre says "This feature is available to
+    Enterprise customers." Prices are per organisation by usage, not per user.
+  verified: true
+
+- name: Base44
+  url: https://base44.com
+  status: shame
+  cheapest_team_plan: Starter
+  cheapest_team_plan_price: "$16 per month per workspace, billed annually"
+  plan_required_to_enforce_mfa: Business
+  plan_required_to_enforce_mfa_price: "Not published on the pricing page"
+  price_multiple: null
+  source_url: https://docs.base44.com/Enterprise/SSO-for-enterprise-workspace
+  pricing_url: https://base44.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    The docs say "You need an Enterprise plan (Business or Enterprise) to
+    require two-factor authentication." Every plan includes multi-user
+    collaboration, so workspaces on cheaper plans have members and no way to
+    require 2FA for them. Prices are per workspace, not per seat.
+  verified: true
+
+- name: Wrike
+  url: https://www.wrike.com
+  status: shame
+  cheapest_team_plan: Team
+  cheapest_team_plan_price: "$10 per user per month, billed annually"
+  plan_required_to_enforce_mfa: Pinnacle
+  plan_required_to_enforce_mfa_price: "Not published. Contact sales."
+  price_multiple: null
+  source_url: https://help.wrike.com/hc/en-us/articles/210324445-2-Step-Verification
+  pricing_url: https://www.wrike.com/price/
+  date_checked: "2026-12-18"
+  notes: >-
+    Wrike's help centre lists 2-step verification as available on Pinnacle and
+    Apex and unavailable on Free, Team and Business. On those plans there's no
+    built-in 2-step verification to require; teams rely on their Google or SSO
+    provider instead.
+  verified: true
+
+# ---------------------------------------------------------------------------
+# Wall of fame (verified)
+# ---------------------------------------------------------------------------
+
+- name: Datadog
+  url: https://www.datadoghq.com
+  status: fame
+  cheapest_team_plan: null
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: No plan restriction stated
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://docs.datadoghq.com/account_management/multi-factor_authentication/
+  date_checked: "2026-12-18"
+  notes: >-
+    Administrators can require all users who log in with an email and password
+    to register a second factor. The docs state no plan restriction; Datadog
+    prices by usage, not by seat. SSO-only accounts get MFA from their identity
+    provider.
+  verified: true
+
+- name: Dropbox
+  url: https://www.dropbox.com
+  status: fame
+  cheapest_team_plan: Standard
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: Any team plan
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://help.dropbox.com/security/2-factor-authentication
+  pricing_url: https://www.dropbox.com/plans
+  date_checked: "2026-12-18"
+  notes: >-
+    "Dropbox team admins can require all or some team members to use two-factor
+    authentication." The article applies to admins on Dropbox team accounts and
+    states no plan restriction.
+  verified: true
+
+- name: GitHub
+  url: https://github.com
+  status: fame
+  cheapest_team_plan: Free
+  cheapest_team_plan_price: "$0"
+  plan_required_to_enforce_mfa: Free
+  plan_required_to_enforce_mfa_price: "$0"
+  price_multiple: null
+  source_url: https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization
+  pricing_url: https://github.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    Organisation owners can require two-factor authentication for members,
+    outside collaborators and billing managers. Available to organisations on
+    GitHub Free, Team and Enterprise.
+  verified: true
+
+- name: GitLab
+  url: https://about.gitlab.com
+  status: fame
+  cheapest_team_plan: Free
+  cheapest_team_plan_price: "$0, up to 5 users per top-level group"
+  plan_required_to_enforce_mfa: Free
+  plan_required_to_enforce_mfa_price: "$0"
+  price_multiple: null
+  source_url: https://docs.gitlab.com/security/two_factor_authentication/
+  pricing_url: https://about.gitlab.com/pricing/
+  date_checked: "2026-12-18"
+  notes: >-
+    Group owners can enforce 2FA for all users in a group. The docs list the
+    feature under Free, Premium and Ultimate.
+  verified: true
+
+- name: HubSpot
+  url: https://www.hubspot.com
+  status: fame
+  cheapest_team_plan: Free tools
+  cheapest_team_plan_price: "$0, up to two users"
+  plan_required_to_enforce_mfa: Free tools
+  plan_required_to_enforce_mfa_price: "$0"
+  price_multiple: null
+  source_url: https://knowledge.hubspot.com/account-security/set-up-two-factor-authentication-for-your-hubspot-login
+  date_checked: "2026-12-18"
+  notes: >-
+    2FA is required for every user who logs in with a username and password on
+    Starter, Professional and Enterprise, and can't be turned off. Accounts on
+    the free tools can choose to require it for everyone.
+  verified: true
+
+- name: Intercom
+  url: https://www.intercom.com
+  status: fame
+  cheapest_team_plan: Essential
+  cheapest_team_plan_price: "$29 per seat per month"
+  plan_required_to_enforce_mfa: Essential
+  plan_required_to_enforce_mfa_price: "$29 per seat per month"
+  price_multiple: null
+  source_url: https://www.intercom.com/help/en/articles/181-protect-your-account-with-2fa-google-sign-on-or-saml-sso
+  pricing_url: https://www.intercom.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    Intercom's help centre lists two-factor authentication as "Available on all
+    plans" and says it "Can be enforced workspace-wide".
+  verified: true
+
+- name: Microsoft 365
+  url: https://www.microsoft.com/microsoft-365/business
+  status: fame
+  cheapest_team_plan: null
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: All Microsoft 365 plans (security defaults)
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults
+  date_checked: "2026-12-18"
+  notes: >-
+    Turning on security defaults makes every user in the organisation register
+    for multifactor authentication, at no extra cost on any Microsoft 365 plan.
+    It's all or nothing: exceptions and finer control need Conditional Access
+    on a paid tier.
+  verified: true
+
+- name: monday.com
+  url: https://monday.com
+  status: fame
+  cheapest_team_plan: Free
+  cheapest_team_plan_price: "$0, up to 2 seats"
+  plan_required_to_enforce_mfa: Any plan
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://support.monday.com/hc/en-us/articles/360000787745-Two-Factor-Authentication
+  pricing_url: https://monday.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    "2FA is available on all plans, and admins are the only ones who can enable
+    it for the account." Admins choose whether to require it for members,
+    guests or both.
+  verified: true
+
+- name: npm
+  url: https://www.npmjs.com
+  status: fame
+  cheapest_team_plan: Free organisation
+  cheapest_team_plan_price: "$0 for public packages"
+  plan_required_to_enforce_mfa: No plan restriction stated
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://docs.npmjs.com/requiring-two-factor-authentication-in-your-organization/
+  date_checked: "2026-12-18"
+  notes: >-
+    Organisation owners can require members to enable two-factor
+    authentication; members who don't are removed from the organisation. The
+    docs state no plan restriction.
+  verified: true
+
+- name: Sentry
+  url: https://sentry.io
+  status: fame
+  cheapest_team_plan: Team
+  cheapest_team_plan_price: "$26 per month for unlimited users, billed annually"
+  plan_required_to_enforce_mfa: No plan restriction stated
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://docs.sentry.io/organization/authentication/two-factor-authentication/
+  pricing_url: https://sentry.io/pricing/
+  date_checked: "2026-12-18"
+  notes: >-
+    Organisation owners can switch on "Require Two-Factor Authentication" for
+    all members. Neither the docs nor the pricing page restricts it to a plan.
+    The free Developer plan is single-user.
+  verified: true
+
+- name: Slack
+  url: https://slack.com
+  status: fame
+  cheapest_team_plan: Free
+  cheapest_team_plan_price: "$0"
+  plan_required_to_enforce_mfa: Free
+  plan_required_to_enforce_mfa_price: "$0"
+  price_multiple: null
+  source_url: https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication
+  pricing_url: https://slack.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    Workspace owners can require members and guests to use two-factor
+    authentication. Slack's help centre lists it as "Available on all plans",
+    with setup steps for Free, Pro and Business+.
+  verified: true
+
+- name: Smartsheet
+  url: https://www.smartsheet.com
+  status: fame
+  cheapest_team_plan: Pro
+  cheapest_team_plan_price: "$9 per member per month, billed yearly"
+  plan_required_to_enforce_mfa: Pro
+  plan_required_to_enforce_mfa_price: "$9 per member per month, billed yearly"
+  price_multiple: null
+  source_url: https://help.smartsheet.com/articles/2483632-admin-center-manage-authenticator-app-mfa-enforcement
+  pricing_url: https://www.smartsheet.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    System Admins on Pro, Business and Enterprise can require authenticator-app
+    MFA for everyone who doesn't sign in with SSO. Smartsheet launched it on 30
+    October 2025 "at no additional cost for all plan types".
+  # Seeded as a possible "moved" entry. Smartsheet's pages describe a new
+  # feature, not a paywall being dropped, so it's listed as fame.
+  verified: true
+
+- name: Stripe
+  url: https://stripe.com
+  status: fame
+  cheapest_team_plan: null
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: No plan restriction stated
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://support.stripe.com/questions/require-two-step-authentication-for-your-team
+  date_checked: "2026-12-18"
+  notes: >-
+    "Stripe offers the option to require two-step authentication for every user
+    on a team." Team administrators switch it on in team settings. The page
+    states no plan restriction.
+  verified: true
+
+- name: Xero
+  url: https://www.xero.com
+  status: fame
+  cheapest_team_plan: null
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: Mandatory for everyone
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://www.xero.com/us/security/multi-factor-authentication/faq/
+  pricing_url: https://www.xero.com/us/pricing-plans/
+  date_checked: "2026-12-18"
+  notes: >-
+    Xero made MFA mandatory for every user who logs in, on every plan. There's
+    nothing for an admin to switch on. Plans have no per-user fees.
+  verified: true
+
+- name: Zendesk
+  url: https://www.zendesk.com
+  status: fame
+  cheapest_team_plan: Support Team
+  cheapest_team_plan_price: "$19 per agent per month, billed annually"
+  plan_required_to_enforce_mfa: Support Team
+  plan_required_to_enforce_mfa_price: "$19 per agent per month, billed annually"
+  price_multiple: null
+  source_url: https://support.zendesk.com/hc/en-us/articles/4408826974874-Managing-two-factor-authentication
+  pricing_url: https://www.zendesk.com/pricing/
+  date_checked: "2026-12-18"
+  notes: >-
+    Admins can require two-factor authentication for all team members, all end
+    users, or both. Zendesk lists the feature on every Suite and Support plan.
+    It applies to people who sign in with a Zendesk email and password.
+  verified: true
+
+# ---------------------------------------------------------------------------
+# They moved (verified)
+# ---------------------------------------------------------------------------
+
+- name: Atlassian
+  url: https://www.atlassian.com
+  status: moved
+  cheapest_team_plan: null
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: All Atlassian Cloud plans
+  plan_required_to_enforce_mfa_price: "No Atlassian Guard subscription needed"
+  price_multiple: null
+  source_url: https://support.atlassian.com/security-and-access-policies/docs/enforce-two-step-verification/
+  date_checked: "2026-12-18"
+  notes: >-
+    In 2023, Atlassian's own tracker described enforced two-step verification
+    as something only the paid Atlassian Access add-on (now Guard) offered.
+    Atlassian's support page now lists it under "All plans" for managed
+    accounts. Atlassian hasn't published the date it changed.
+  # Seeded as a shame lead. Evidence for the earlier state: the description of
+  # ACCESS-1447 (created 8 Feb 2023). Evidence for the change: the "Who can do
+  # this?" box on the support page ("Atlassian Cloud: All plans"), an Atlassian
+  # comment on ACCESS-1447 dated 12 June 2026 ("Available to all customers"),
+  # and ACCESS-2847 ("This feature is available without Atlassian Guard
+  # Standard"). Caveat: another Atlassian support page still has a box that
+  # reads as if Guard Standard were needed, although its own settings table
+  # marks two-step verification "Included by default". Applies to managed
+  # accounts on a verified domain only.
+  # Ticket: https://jira.atlassian.com/browse/ACCESS-1447
+  verified: true
+
+# ---------------------------------------------------------------------------
+# Unverified leads. NOT rendered. Each note says what's missing.
+# ---------------------------------------------------------------------------
+
+- name: Notion
+  url: https://www.notion.com
+  status: shame
+  cheapest_team_plan: Plus
+  cheapest_team_plan_price: "$10 per seat per month, billed yearly"
+  plan_required_to_enforce_mfa: Enterprise (guests only)
+  plan_required_to_enforce_mfa_price: "Not published. Contact sales."
+  price_multiple: null
+  source_url: https://www.notion.com/help/two-step-verification
+  pricing_url: https://www.notion.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    NEEDS A HUMAN DECISION. Read on the live page: "Organization owners on the
+    Enterprise Plan can require MFA for guests in their workspaces" and "MFA
+    enforcement isn't available for workspace members, or on other Notion
+    plans." But the same page also says "If you have a password, two-step
+    verification is required", while its FAQ says two-step verification isn't
+    required. If Notion itself forces it on every password account, calling
+    this shame may be unfair. Ask Notion before listing.
+  verified: false
+
+- name: Asana
+  url: https://asana.com
+  status: shame
+  cheapest_team_plan: Starter
+  cheapest_team_plan_price: "$10.99 per user per month, billed annually"
+  plan_required_to_enforce_mfa: Enterprise
+  plan_required_to_enforce_mfa_price: "Not published. Contact sales."
+  price_multiple: null
+  source_url: https://help.asana.com/s/article/mandatory-two-factor-authentication
+  pricing_url: https://asana.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: Asana's own pages contradict each other. The help article says
+    mandatory 2FA is "Available on Asana Enterprise and Enterprise+ tiers", but
+    the pricing page's comparison table ticks "Multi-factor authentication"
+    ("Enforce two-factor authentication for domain members and guests") for
+    every plan. The help article also needs re-reading in an ordinary browser.
+  verified: false
+
+- name: Lucid
+  url: https://lucid.co
+  status: shame
+  cheapest_team_plan: Team
+  cheapest_team_plan_price: null
+  plan_required_to_enforce_mfa: Enterprise
+  plan_required_to_enforce_mfa_price: null
+  price_multiple: null
+  source_url: https://help.lucid.co/hc/en-us/articles/360049421752-Lucid-admin-panel-Security-settings
+  pricing_url: https://lucid.co/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: prices not read (the pricing page blocked automated access).
+    The help centre says "Enterprise admin have the option to enforce
+    two-factor authentication" and gives no Team equivalent, but doesn't say
+    "Enterprise only" in so many words. Check prices and confirm Team admins
+    lack the setting.
+  verified: false
+
+- name: Miro
+  url: https://miro.com
+  status: moved
+  cheapest_team_plan: Starter
+  cheapest_team_plan_price: "$8 per member per month, billed yearly"
+  plan_required_to_enforce_mfa: Starter
+  plan_required_to_enforce_mfa_price: "$8 per member per month, billed yearly"
+  price_multiple: null
+  source_url: https://help.miro.com/hc/en-us/articles/27356474050834
+  pricing_url: https://miro.com/pricing/
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: Miro's pages disagree, and the free plan is left out. A launch
+    note (created June 2025) says 2FA enforcement went from Enterprise to "all
+    paid Miro plans: Starter, Education, and Business", and the admin article
+    and plans table include Starter. A newer article (October 2026) says only
+    "On Business and Enterprise plans, an admin can require 2FA for everyone".
+    The free plan has unlimited members and no enforcement, so by our own rule
+    this may be "moved" or may be nothing. Needs a human decision.
+  verified: false
+
+- name: Supabase
+  url: https://supabase.com
+  status: shame
+  cheapest_team_plan: Pro
+  cheapest_team_plan_price: "From $25 per month per organisation"
+  plan_required_to_enforce_mfa: Pro
+  plan_required_to_enforce_mfa_price: "From $25 per month per organisation"
+  price_multiple: null
+  source_url: https://supabase.com/docs/guides/platform/mfa/org-mfa-enforcement
+  pricing_url: https://supabase.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    NOT LISTED BY CHOICE, facts confirmed. "MFA enforcement is only available
+    on the Pro, Team and Enterprise plans", and Free organisations have
+    unlimited team members. Every paid plan has it; the free multi-seat plan
+    doesn't. Current rule: neither fame nor shame. Needs a human decision (see
+    PLAN.md, open decision 7).
+  verified: false
+
+- name: Shopify
+  url: https://www.shopify.com
+  status: shame
+  cheapest_team_plan: Grow
+  cheapest_team_plan_price: "$79 per month per store, billed yearly"
+  plan_required_to_enforce_mfa: Shopify Plus
+  plan_required_to_enforce_mfa_price: "From $2,300 per month"
+  price_multiple: null
+  source_url: https://help.shopify.com/en/manual/your-account/users/security/advanced-security-features/requiring-secure-sign-in
+  pricing_url: https://www.shopify.com/pricing
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: the lead doesn't hold as stated. The single switch that
+    requires a secure sign-in method for all users is Shopify Plus only, but
+    Shopify's docs say owners on other plans can require two-step
+    authentication for each staff member individually, and it's the default
+    for new users. Probably not a fair shame entry.
+  verified: false
+
+- name: CircleCI
+  url: https://circleci.com
+  status: fame
+  source_url: https://circleci.com/docs/guides/permissions-authentication/mfa/
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: partial. MFA is mandatory for email-and-password logins on all
+    plans, but there's no documented way for an admin to require it of members
+    who log in through GitHub or Bitbucket.
+  verified: false
+
+- name: Bitrise
+  url: https://bitrise.io
+  status: shame
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: vendor pages not read directly, and the lead looks wrong. No
+    Bitrise doc was found describing a "require 2FA" setting on any plan; the
+    only route appears to be SAML SSO. That's an SSO-tax case, not this one.
+  verified: false
+
+- name: PandaDoc
+  url: https://www.pandadoc.com
+  status: shame
+  source_url: https://support.pandadoc.com/en/articles/9715012-two-factor-authentication-2fa
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: search results only, page not read. Reportedly 2FA can only be
+    set up individually and SSO is the only way to enforce it.
+  verified: false
+
+- name: Dropbox Sign
+  url: https://sign.dropbox.com
+  status: shame
+  source_url: https://help.dropbox.com/account-access/admin-console-dropbox-sign
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: search results only, page not read. Requiring MFA is reportedly
+    available only to teams on the Premium plan.
+  verified: false
+
+- name: Airtable
+  url: https://airtable.com
+  status: shame
+  source_url: https://support.airtable.com/docs/enabling-two-factor-authentication
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: search results only, page not read. Reportedly SSO in the admin
+    panel (Business and Enterprise Scale) is needed to enforce 2FA.
+  verified: false
+
+- name: Basecamp
+  url: https://basecamp.com
+  status: shame
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: search results only, pages not read, and they conflict. The
+    help centre reportedly lists requiring 2FA as an owner action; the pricing
+    page reportedly puts it in a paid add-on.
+  verified: false
+
+- name: Pipedrive
+  url: https://www.pipedrive.com
+  status: shame
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: search results only, and Pipedrive's pages reportedly conflict
+    (one says enforcing 2FA is available on all plans, another lists it as an
+    add-on for lower plans).
+  verified: false
+
+- name: Zoom
+  url: https://www.zoom.com
+  status: fame
+  date_checked: "2026-12-18"
+  notes: >-
+    UNVERIFIED: search results only, page not read. Admins can reportedly
+    require two-step verification on Pro and above, not on the free Basic
+    plan. Same free-plan question as Supabase.
+  verified: false

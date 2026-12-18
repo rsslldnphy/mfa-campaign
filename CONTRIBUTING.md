@@ -19,7 +19,7 @@ If a vendor doesn't fit cleanly, open an issue instead of a pull request and we'
 ## The evidence standard
 
 1. **The vendor's own words.** Every entry needs a `source_url` pointing to the vendor's own documentation, help centre, pricing page or official changelog. Blog posts, forum threads, review sites, social media and screenshots don't count, however convincing.
-2. **The page must say it.** The source has to state which plans include enforcement. "I couldn't find the setting" isn't evidence. If the docs are silent or contradict each other, the entry stays unverified.
+2. **The page must say it.** For a `shame` entry, the source has to state the restriction: which plan or add-on enforcement needs. "I couldn't find the setting" isn't evidence. For a `fame` entry, the source has to document the admin setting and either name every plan or state no plan restriction at all; where it's the latter, say so in `notes`. If the vendor's pages contradict each other, the entry stays unverified.
 3. **Current public plans.** Compare plans a new customer can buy today, at list price. Not legacy plans, promotions or negotiated deals.
 4. **Dated.** `date_checked` is the day you read the source. Pricing changes often; an old date is a prompt to re-check.
 5. **Neutral.** Notes describe what the docs say. No motives, no adjectives. The numbers do the work.
