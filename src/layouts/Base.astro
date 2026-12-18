@@ -1,7 +1,7 @@
 ---
 import '@fontsource/anton/latin-400.css';
 import '../styles/global.css';
-import { site } from '../../site.config.mjs';
+import { site, path as to } from '../../site.config.mjs';
 
 interface Props {
   title?: string;
@@ -10,9 +10,10 @@ interface Props {
 }
 
 const { title, description = site.description, path = Astro.url.pathname } = Astro.props;
+const isPricing = path.includes('/pricing');
 const fullTitle = title ? `${title} | ${site.tagline}` : `${site.tagline} | ${site.strapline}`;
-const canonical = new URL(path, site.url).href;
-const card = new URL('/social-card.png', site.url).href;
+const canonical = new URL(path, site.origin).href;
+const card = new URL(to('/social-card.png'), site.origin).href;
 const cardAlt = `A protest placard reading: ${site.tagline}. ${site.strapline}`;
 ---
 
@@ -24,7 +25,7 @@ const cardAlt = `A protest placard reading: ${site.tagline}. ${site.strapline}`;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#ffd60a" />
 
     <meta property="og:type" content="website" />
@@ -47,16 +48,16 @@ const cardAlt = `A protest placard reading: ${site.tagline}. ${site.strapline}`;
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="/" aria-label={`${site.name}: ${site.tagline}. Home`}>
+        <a class="brand" href={to('/')} aria-label={`${site.name}: ${site.tagline}. Home`}>
           <span class="brand__name">{site.name}</span>
           <span class="brand__tagline">{site.tagline}</span>
         </a>
         <nav aria-label="Main">
           <ul class="nav">
-            <li><a href="/#shame">Wall of shame</a></li>
-            <li><a href="/#fame">Wall of fame</a></li>
-            <li><a href="/#vendors">For vendors</a></li>
-            <li><a href="/pricing/" aria-current={path.startsWith('/pricing') ? 'page' : undefined}>Pricing</a></li>
+            <li><a href={to('/#shame')}>Wall of shame</a></li>
+            <li><a href={to('/#fame')}>Wall of fame</a></li>
+            <li><a href={to('/#vendors')}>For vendors</a></li>
+            <li><a href={to('/pricing/')} aria-current={isPricing ? 'page' : undefined}>Pricing</a></li>
             <li><a class="nav__sign" href={site.signFormUrl} rel="noopener">Sign</a></li>
           </ul>
         </nav>
@@ -76,7 +77,7 @@ const cardAlt = `A protest placard reading: ${site.tagline}. ${site.strapline}`;
         </p>
         <p>
           Every claim about a vendor links to that vendor's own documentation. Spotted a mistake?
-          <a href="/#contribute">Tell us and we'll fix it</a>. Vendor names are used to identify
+          <a href={to('/#contribute')}>Tell us and we'll fix it</a>. Vendor names are used to identify
           their products only.
         </p>
         <p>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VendorCard from '../components/VendorCard.astro';
-import { site } from '../../site.config.mjs';
+import { site, path as to } from '../../site.config.mjs';
 import { getVendors, getSignatories, getFounderStory, formatDate } from '../lib/data';
 
 const { shame, fame, moved } = getVendors();
@@ -253,7 +253,7 @@ const newVendorIssue = `${site.repoUrl}/issues/new`;
           <h3>We verify and move you</h3>
           <p>
             We check your docs, then move you to <a href="#moved">They moved</a>, with thanks and a
-            link. No fee, no call, no <a href="/pricing/">procurement cycle</a>.
+            link. No fee, no call, no <a href={to('/pricing/')}>procurement cycle</a>.
           </p>
         </li>
       </ol>
