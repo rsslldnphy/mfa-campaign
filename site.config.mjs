@@ -7,7 +7,7 @@ const domain = 'mfpay.org';
 // Until the domain's DNS points at GitHub Pages, the site is served from a
 // folder on github.io. Flip this to true once the custom domain is live: the
 // site then builds for the domain root and writes the CNAME file.
-const customDomainLive = false;
+const customDomainLive = true;
 const origin = customDomainLive ? `https://${domain}` : 'https://rsslldnphy.github.io';
 const base = customDomainLive ? '' : '/mfa-campaign';
 
