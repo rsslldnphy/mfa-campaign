@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../../site.config.mjs';
+---
+
+<Base
+  title="Pricing"
+  description="Simple, transparent pricing for vendors. The Wall of Fame is $0, forever."
+>
+  <section class="pricing">
+    <div class="wrap">
+      <header class="pricing__head">
+        <p class="pricing__eyebrow">{site.name} for vendors</p>
+        <h1>Simple, transparent pricing</h1>
+        <p class="pricing__sub">
+          Plans for every stage of deciding whether small teams deserve account security. No
+          hidden fees. Cancel your paywall at any time.
+        </p>
+      </header>
+
+      <ul class="plans">
+        <li class="plan plan--current">
+          <p class="plan__badge">Your current plan</p>
+          <h2 class="plan__name">Wall of Shame</h2>
+          <p class="plan__price">
+            <span class="plan__amount">Free</span>
+            <span class="plan__per">Your customers pay.</span>
+          </p>
+          <button class="plan__cta" type="button" disabled>
+            <span aria-hidden="true">✓ </span>Downgrade your reputation
+          </button>
+          <p class="plan__includes">What's included</p>
+          <ul class="plan__features">
+            <li>MFA enforcement locked behind Enterprise</li>
+            <li>Public listing with source links</li>
+            <li>Priority attention from annoyed sysadmins</li>
+          </ul>
+        </li>
+
+        <li class="plan plan--popular">
+          <p class="plan__badge">Most popular</p>
+          <h2 class="plan__name">Wall of Fame</h2>
+          <p class="plan__price">
+            <span class="plan__amount">$0</span>
+            <span class="plan__per">forever</span>
+          </p>
+          <a class="plan__cta" href="/#vendors">Get started</a>
+          <p class="plan__includes">What's included</p>
+          <ul class="plan__features">
+            <li>Admins can require MFA on every plan</li>
+            <li>Public thanks and a link</li>
+            <li>Customers who pass Cyber Essentials</li>
+          </ul>
+        </li>
+
+        <li class="plan plan--enterprise">
+          <p class="plan__badge">Enterprise</p>
+          <h2 class="plan__name">Removal from the Wall of Shame</h2>
+          <p class="plan__price">
+            <span class="plan__amount">Contact us</span>
+            <span class="plan__per">for a custom quote</span>
+          </p>
+          <details class="plan__reveal">
+            <summary class="plan__cta">Contact Sales</summary>
+            <p>
+              Only joking. It's free. Ship the toggle and tell us.
+              <a href="/#vendors">Here's how</a>.
+            </p>
+          </details>
+          <p class="plan__includes">What's included</p>
+          <ul class="plan__features">
+            <li>Custom quote</li>
+            <li>“Dedicated account manager”*</li>
+            <li>6 to 8 week procurement cycle</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p class="pricing__fineprint">*There is no account manager. It's free. Ship the toggle.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,88 @@
+---
+import type { Vendor } from '../lib/data';
+import { formatDate, formatMultiple } from '../lib/data';
+
+interface Props {
+  vendor: Vendor;
+}
+
+const { vendor: v } = Astro.props;
+const isShame = v.status === 'shame';
+---
+
+<li class={`vendor vendor--${v.status}`}>
+  <div class="vendor__head">
+    <h3 class="vendor__name">
+      <a href={v.url} rel="noopener">{v.name}</a>
+    </h3>
+    {
+      isShame &&
+        (v.price_multiple != null ? (
+          <p class="vendor__multiple">
+            <span class="vendor__multiple-n">{formatMultiple(v.price_multiple)}</span>
+            <span class="vendor__multiple-l">the price</span>
+          </p>
+        ) : (
+          <p class="vendor__multiple vendor__multiple--unknown">
+            <span class="vendor__multiple-n">?×</span>
+            <span class="vendor__multiple-l">price not published</span>
+          </p>
+        ))
+    }
+    {v.status === 'fame' && <p class="vendor__stamp">Every plan</p>}
+    {v.status === 'moved' && <p class="vendor__stamp">Moved</p>}
+  </div>
+
+  {
+    isShame ? (
+      <dl class="vendor__plans">
+        <div>
+          <dt>Cheapest team plan</dt>
+          <dd>
+            <strong>{v.cheapest_team_plan}</strong>
+            {v.cheapest_team_plan_price && <span>{v.cheapest_team_plan_price}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt>To require MFA for everyone</dt>
+          <dd>
+            <strong>{v.plan_required_to_enforce_mfa}</strong>
+            {v.plan_required_to_enforce_mfa_price && <span>{v.plan_required_to_enforce_mfa_price}</span>}
+          </dd>
+        </div>
+      </dl>
+    ) : (
+      v.plan_required_to_enforce_mfa && (
+        <dl class="vendor__plans">
+          {v.plan_required_to_enforce_mfa && (
+            <div>
+              <dt>Requiring MFA is available on</dt>
+              <dd>
+                <strong>{v.plan_required_to_enforce_mfa}</strong>
+                {v.plan_required_to_enforce_mfa_price && <span>{v.plan_required_to_enforce_mfa_price}</span>}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )
+    )
+  }
+
+  {v.notes && <p class="vendor__notes">{v.notes}</p>}
+
+  <p class="vendor__source">
+    <a href={v.source_url} rel="noopener">Source: {v.name}'s own docs</a>
+    {
+      v.pricing_url && v.pricing_url !== v.source_url && (
+        <>
+          <span aria-hidden="true"> · </span>
+          <a href={v.pricing_url} rel="noopener">Pricing</a>
+        </>
+      )
+    }
+    <span aria-hidden="true"> · </span>
+    <span>
+      Checked <time datetime={v.date_checked}>{formatDate(v.date_checked)}</time>
+    </span>
+  </p>
+</li>

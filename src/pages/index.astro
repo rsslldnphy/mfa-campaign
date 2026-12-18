@@ -1,0 +1,290 @@
+---
+import Base from '../layouts/Base.astro';
+import VendorCard from '../components/VendorCard.astro';
+import { site } from '../../site.config.mjs';
+import { getVendors, getSignatories, getFounderStory, formatDate } from '../lib/data';
+
+const { shame, fame, moved } = getVendors();
+const signatories = getSignatories();
+const story = getFounderStory();
+
+const shamePriced = shame.filter((v) => v.price_multiple != null);
+const shameUnpriced = shame.filter((v) => v.price_multiple == null);
+
+// The founder's story only names the vendor if its wall-of-shame entry is verified.
+const storyVendorVerified = shame.some((v) => v.name === story.vendor);
+const usd = (n: number) => `$${n.toLocaleString('en-GB')}`;
+const newVendorIssue = `${site.repoUrl}/issues/new`;
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="placard">
+        <h1 class="placard__board">
+          <span>MFA,</span>
+          <span>not <em>MF-Pay</em></span>
+        </h1>
+        <div class="placard__stick" aria-hidden="true"></div>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__strap">{site.strapline}</p>
+        <p class="hero__lede">
+          Almost every SaaS product lets you switch on multi-factor authentication for yourself.
+          Plenty of them charge extra before an admin can <strong>require</strong> it for the whole
+          team. We have one demand:
+        </p>
+        <blockquote class="demand">
+          <p>{site.demand}</p>
+        </blockquote>
+        <p class="hero__actions">
+          <a class="btn btn--primary" href={site.signFormUrl} rel="noopener">Sign</a>
+          <a class="btn" href="#shame">See the wall of shame</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-i-started" class="band band--paper">
+    <div class="wrap narrow">
+      <p class="kicker">Something you know, something you have, something you pay.</p>
+      <h2>Why I started this</h2>
+      <div class="story">
+        <p>
+          I'm responsible for security at a company of {story.company_size} people. Our password
+          manager{storyVendorVerified ? `, ${story.vendor},` : ''} is on a team plan with {story.users} users,
+          and it won't let me require two-factor authentication for the team unless we move to the
+          business plan. That costs roughly {story.price_multiple} times as much: about {usd(story.annual_difference_usd)}
+          a year more. This is the vault that holds every other password the company has.
+        </p>
+        <p>
+          Anyone on the team can turn two-factor on. I just can't make sure everyone has. So I
+          started keeping a list.
+        </p>
+        <p class="story__byline">
+          <span class="placeholder">{story.author_name}</span>, <span class="placeholder">{story.author_role}</span>,
+          <span class="placeholder">{story.employer}</span>
+        </p>
+        {
+          !story.figures_confirmed && (
+            <p class="story__note">
+              These figures are estimates worked out from list prices, and we're on an older plan
+              that's no longer sold. Any entry on the wall of shame compares the vendor's current
+              public plans instead.
+            </p>
+          )
+        }
+        {
+          story.figures_confirmed && (
+            <p class="story__note">
+              We're on an older plan that's no longer sold. Any entry on the wall of shame compares
+              the vendor's current public plans instead.
+            </p>
+          )
+        }
+        <p class="story__disclosure">
+          <strong>Disclosure:</strong> I'm a paying customer of vendors on the wall of shame.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="band band--ink">
+    <div class="wrap">
+      <p class="kicker">Phishers don't check your pricing plan.</p>
+      <h2>Why this matters</h2>
+      <ul class="reasons">
+        <li>
+          <h3>Phishing got cheaper</h3>
+          <p>
+            AI writes fluent, personalised lures in seconds. The UK's National Cyber Security Centre
+            <a href="https://www.ncsc.gov.uk/report/impact-of-ai-on-cyber-threat">says it can already produce convincing ones</a>,
+            without the spelling and grammar mistakes that used to give phishing away. Attacking a
+            20-person company has never taken less effort.
+          </p>
+        </li>
+        <li>
+          <h3>The baseline now requires it</h3>
+          <p>
+            Under the UK's Cyber Essentials rules for assessments started since late April 2026, an organisation
+            <a href="https://iasme.co.uk/articles/upcoming-changes-to-the-cyber-essentials-scheme-april-2026-update/">automatically fails</a>
+            if it hasn't put MFA on a cloud service where MFA is available, even where it's a paid
+            option. A government-backed baseline requires it, and vendors charge for the switch
+            that lets an admin make it stick.
+          </p>
+        </li>
+        <li>
+          <h3>It's a floor, not a fix</h3>
+          <p>
+            MFA doesn't stop everything.
+            <a href="https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/">Session theft and adversary-in-the-middle phishing</a>
+            get round it, and phishing-resistant methods such as passkeys are better. Small teams
+            are being priced out of even the floor.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="shame" class="band band--paper">
+    <div class="wrap">
+      <p class="kicker">Insecure by default, secure by invoice.</p>
+      <h2>Wall of shame</h2>
+      <p class="section-intro">
+        These vendors only let an admin <strong>require</strong> MFA for everyone on a pricier
+        plan or a paid add-on, even where any user can switch it on for themselves. Sorted by
+        price multiple: what the plan with enforcement costs, compared with the vendor's cheapest
+        team plan. Every entry links to the vendor's own documentation.
+      </p>
+      {
+        shame.length === 0 && (
+          <p class="empty">
+            No verified entries yet. A vendor is only listed once the claim has been checked
+            against their own documentation.
+          </p>
+        )
+      }
+      {shamePriced.length > 0 && <ul class="vendors">{shamePriced.map((v) => <VendorCard vendor={v} />)}</ul>}
+      {
+        shameUnpriced.length > 0 && (
+          <>
+            <h3 class="subhead">Contact Sales to Not Get Hacked</h3>
+            <p class="section-intro">
+              These vendors don't publish the price of the plan you need, so there's no multiple to
+              calculate. Listed alphabetically.
+            </p>
+            <ul class="vendors">{shameUnpriced.map((v) => <VendorCard vendor={v} />)}</ul>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <section id="fame" class="band band--green">
+    <div class="wrap">
+      <p class="kicker">It can be done. These vendors did it.</p>
+      <h2>Wall of fame</h2>
+      <p class="section-intro">
+        Admins can require MFA for everyone on every multi-seat plan, including the cheapest one.
+        Thank you.
+      </p>
+      {
+        fame.length === 0 ? (
+          <p class="empty">No verified entries yet.</p>
+        ) : (
+          <ul class="vendors">{fame.map((v) => <VendorCard vendor={v} />)}</ul>
+        )
+      }
+    </div>
+  </section>
+
+  <section id="moved" class="band band--yellow">
+    <div class="wrap">
+      <p class="kicker">The whole point.</p>
+      <h2>They moved</h2>
+      <p class="section-intro">
+        Vendors who used to keep MFA enforcement behind a paywall and dropped it. This is the list
+        we want to grow.
+      </p>
+      {
+        moved.length === 0 ? (
+          <p class="empty">Nobody yet. Be the first: <a href="#vendors">here's how</a>.</p>
+        ) : (
+          <ul class="vendors">{moved.map((v) => <VendorCard vendor={v} />)}</ul>
+        )
+      }
+    </div>
+  </section>
+
+  <section id="signatories" class="band band--paper">
+    <div class="wrap">
+      <h2>Signatories</h2>
+      <p class="section-intro">
+        People who run, build and secure companies, and who back the demand: <em>{site.demand}</em>
+      </p>
+      {
+        signatories.length === 0 ? (
+          <p class="empty">We're gathering founding signatories now. Be one of the first.</p>
+        ) : (
+          <ul class="signatories">
+            {signatories.map((s) => (
+              <li>
+                <strong>{s.name}</strong>
+                <span>
+                  {s.role}, {s.organisation}
+                </span>
+                <time datetime={s.date}>{formatDate(s.date)}</time>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p>
+        <a class="btn btn--primary" href={site.signFormUrl} rel="noopener">Sign</a>
+      </p>
+      <p class="small">
+        Signatures are verified by work email and added by hand, so yours won't appear straight
+        away.
+      </p>
+    </div>
+  </section>
+
+  <section id="vendors" class="band band--ink">
+    <div class="wrap narrow">
+      <h2>For vendors: how to get off the list</h2>
+      <p class="section-intro">It's free, and it's three steps.</p>
+      <ol class="steps">
+        <li>
+          <h3>Ship the toggle on every plan</h3>
+          <p>
+            Let admins require MFA for everyone in the organisation, on every plan with more than
+            one seat. You've already built it. Move the plan check.
+          </p>
+        </li>
+        <li>
+          <h3>Tell us</h3>
+          <p>
+            <a href={newVendorIssue}>Open an issue</a> or email
+            <a href={`mailto:${site.correctionsEmail}`}>{site.correctionsEmail}</a> with a link to
+            your updated documentation.
+          </p>
+        </li>
+        <li>
+          <h3>We verify and move you</h3>
+          <p>
+            We check your docs, then move you to <a href="#moved">They moved</a>, with thanks and a
+            link. No fee, no call, no <a href="/pricing/">procurement cycle</a>.
+          </p>
+        </li>
+      </ol>
+      <p>
+        Think your entry is wrong? See <a href="#contribute">corrections</a>. We'd rather be right
+        than loud.
+      </p>
+    </div>
+  </section>
+
+  <section id="contribute" class="band band--paper">
+    <div class="wrap narrow">
+      <h2>Contribute and corrections</h2>
+      <p>
+        The lists are plain YAML files in a <a href={site.repoUrl}>public repository</a>. Anyone
+        can add a vendor or fix an entry by pull request.
+      </p>
+      <h3>Submit a vendor</h3>
+      <p>
+        Add an entry to <code>data/vendors.yaml</code> and open a pull request. Every entry needs a
+        link to the vendor's own documentation or pricing page that supports the claim, and the
+        date you checked it. Blog posts, forum threads and screenshots don't count. The full
+        evidence standard is in <a href={`${site.repoUrl}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a>.
+      </p>
+      <h3>Request a correction</h3>
+      <p>
+        If an entry is wrong or out of date, <a href={newVendorIssue}>open an issue</a> or email
+        <a href={`mailto:${site.correctionsEmail}`}>{site.correctionsEmail}</a> with a link to the
+        documentation that shows it. Vendors are welcome to do the same. Confirmed errors are fixed
+        promptly, and the change is recorded in the repository's history.
+      </p>
+    </div>
+  </section>
+</Base>

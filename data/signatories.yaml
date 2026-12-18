@@ -1,0 +1,19 @@
+# Signatories to the MF-Pay demand.
+#
+# Entries are added by hand, by a maintainer, after the signature has been
+# verified by work email. Please don't open pull requests against this file:
+# sign using the form linked from the site instead.
+#
+# Fields (all required):
+#   name:          full name
+#   role:          job title, e.g. "CTO"
+#   organisation:  employer, or "Personal capacity"
+#   date:          date the signature was verified, YYYY-MM-DD
+#
+# Example:
+#   - name: Ada Example
+#     role: CISO
+#     organisation: Example Ltd
+#     date: "2027-01-12"
+
+[]
