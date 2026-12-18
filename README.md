@@ -44,7 +44,7 @@ The build validates the data files and fails on a malformed entry, so a successf
 | `content/founder-story.yaml` | Figures and placeholders for "Why I started this". Unverified until checked against an invoice. |
 | `src/pages/index.astro` | The home page. |
 | `src/pages/pricing.astro` | The parody pricing page. |
-| `src/pages/CNAME.ts` | Writes the GitHub Pages `CNAME` file from the configured domain. |
+| `src/pages/[cname].ts` | Writes the GitHub Pages `CNAME` file from the configured domain, once `customDomainLive` is on. |
 | `src/lib/data.ts` | Loads, validates and sorts the data. |
 | `scripts/social-card.mjs` | Regenerates `public/social-card.png`. Needs Playwright; see the comment at the top of the file. |
 
@@ -55,9 +55,11 @@ Stack: [Astro](https://astro.build), static output, no client-side framework and
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. One-off setup:
 
 1. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
-2. Point the domain's DNS at GitHub Pages and set the custom domain in the same settings page.
+2. Later, for the custom domain: point its DNS at GitHub Pages and set the custom domain in the same settings page.
 
-To change the domain, edit `domain` in `site.config.mjs`. The `CNAME` file and every absolute URL follow from it.
+Until the custom domain is set up, the site is served from `https://rsslldnphy.github.io/mfa-campaign/`, and `site.config.mjs` builds it for that folder.
+
+When the domain's DNS points at GitHub Pages, set `customDomainLive` to `true` in `site.config.mjs`. The site then builds for the domain root, writes the `CNAME` file, and every absolute URL uses the domain. To change the domain itself, edit `domain` in the same file.
 
 ## Before launch
 

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../../site.config.mjs';
+import { site, path as to } from '../../site.config.mjs';
 ---
 
 <Base
@@ -44,7 +44,7 @@ import { site } from '../../site.config.mjs';
             <span class="plan__amount">$0</span>
             <span class="plan__per">forever</span>
           </p>
-          <a class="plan__cta" href="/#vendors">Get started</a>
+          <a class="plan__cta" href={to('/#vendors')}>Get started</a>
           <p class="plan__includes">What's included</p>
           <ul class="plan__features">
             <li>Admins can require MFA on every plan</li>
@@ -64,7 +64,7 @@ import { site } from '../../site.config.mjs';
             <summary class="plan__cta">Contact Sales</summary>
             <p>
               Only joking. It's free. Ship the toggle and tell us.
-              <a href="/#vendors">Here's how</a>.
+              <a href={to('/#vendors')}>Here's how</a>.
             </p>
           </details>
           <p class="plan__includes">What's included</p>
