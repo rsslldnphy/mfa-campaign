@@ -21,7 +21,11 @@ export const site = {
   base,
   url: `${origin}${base}`,
   tagline: 'MFA, not MF-Pay',
-  strapline: "Requiring MFA shouldn't cost extra.",
+  // The strapline is two sentences. The first is the headline; the second
+  // carries the precise complaint (requiring MFA, not MFA itself), so show
+  // them together wherever there's room.
+  strapline: 'Small businesses need security too.',
+  straplineDetail: "You shouldn't need an enterprise budget to require MFA.",
   demand:
     'If your product has more than one seat, admins can require MFA for everyone, on every plan.',
   description:

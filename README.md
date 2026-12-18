@@ -1,6 +1,6 @@
 # MF-Pay
 
-**MFA, not MF-Pay.** Requiring MFA shouldn't cost extra.
+**MFA, not MF-Pay.** Small businesses need security too. You shouldn't need an enterprise budget to require MFA.
 
 This is the source for [mfpay.org](https://mfpay.org), a campaign site with one demand for SaaS vendors:
 

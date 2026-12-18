@@ -1,6 +1,6 @@
 # MF-Pay: campaign plan
 
-> **MFA, not MF-Pay.** Requiring MFA shouldn't cost extra.
+> **MFA, not MF-Pay.** Small businesses need security too. You shouldn't need an enterprise budget to require MFA.
 
 Site: [mfpay.org](https://mfpay.org). Sister campaign in spirit to [sso.tax](https://sso.tax), with a narrower and more basic ask.
 
